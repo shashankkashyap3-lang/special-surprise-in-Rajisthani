@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ghani Khamma Meri Jaan ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ----------------------------------------------------------- */
+        /* Immersive Moving Galaxy & Fixed Love Message Layer (NEW) */
+        /* ----------------------------------------------------------- */
+        #galaxy-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at center, #110022 0%, #000 100%);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Moving Spiral Galaxy Visual */
+        .galaxy-visual {
+            position: absolute;
+            width: 250vmax; /* Larger than screen for immersion */
+            height: 250vmax;
+            background-image: 
+                radial-gradient(ellipse at center, rgba(162, 89, 255, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at center, rgba(255, 105, 180, 0.08) 10%, transparent 70%);
+            border-radius: 50%;
+            animation: galaxyRotate 120s linear infinite; /* Slow rotation */
+        }
+        @keyframes galaxyRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Floating Stars */
+        #stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .star { position: absolute; background: #fff; border-radius: 50%; opacity: 0.3; animation: blink var(--s) infinite; }
+        @keyframes blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+
+        /* Rajasthani Mandala */
+        .mandala {
+            position: fixed;
+            width: 180px;
+            height: 180px;
+            background: url('https://www.transparentpng.com/download/mandala/gold-mandala-free-png-7.png') no-repeat center;
+            background-size: contain;
+            opacity: 0.12;
+            z-index: -1;
+            animation: spin 45s linear infinite;
+        }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* FIXED MESSAGE IN THE MIDDLE OF THE GALAXY */
+        .fixed-galaxy-msg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1; /* Behind content, in galaxy center */
+            font-family: 'Dancing Script', cursive;
+            color: #bd93f9; /* Soft purple */
+            font-size: 1.8rem;
+            text-align: center;
+            white-space: nowrap;
+            text-shadow: 0 0 15px rgba(189, 147, 249, 0.7);
+            animation: pulseText 3s infinite ease-in-out;
+        }
+        @keyframes pulseText { 0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } }
+        /* ----------------------------------------------------------- */
+
+        /* Open Layout (No Box) */
+        .content-wrapper {
+            width: 90%;
+            margin-top: 60px; /* Spacing from top */
+            text-align: center;
+            padding-bottom: 120px; /* Space for fixed button */
+        }
+
+        .level-indicator {
+            font-size: 0.85rem;
+            color: #ffcc00;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-shadow: 0 0 10px #ffcc00;
+            margin-bottom: 10px;
+        }
+
+        h2 { 
+            font-family: 'Dancing Script', cursive; 
+            color: #ff85a1; 
+            font-size: 2.8rem; 
+            margin: 0 0 20px 0;
+            text-shadow: 2px 2px 20px rgba(255, 133, 161, 0.4);
+        }
+
+        .message-area {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #fefefe;
+            text-align: center;
+            padding: 0 10px;
+            animation: fadeIn 1.2s ease-in;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        b { color: #ffcc00; font-weight: 600; text-shadow: 0 0 5px rgba(255, 204, 0, 0.3); }
+
+        /* Floating Fixed Button at Bottom */
+        .bottom-nav {
+            position: fixed;
+            bottom: 25px;
+            width: 85%;
+            max-width: 400px;
+            z-index: 100;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ffcc00, #ff4d6d);
+            color: #000;
+            border: none;
+            padding: 19px;
+            border-radius: 60px;
+            width: 100%;
+            font-weight: 700;
+            font-size: 1.15rem;
+            box-shadow: 0 8px 30px rgba(255, 77, 109, 0.4);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:active { transform: scale(0.96); box-shadow: 0 5px 20px rgba(255, 77, 109, 0.3); }
+
+        .hidden { display: none !important; }
+
+        /* Finale Elements */
+        .rajasthani-jewelry { font-size: 5.5rem; animation: float 3s infinite ease-in-out; cursor: pointer; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        #final-deep-msg {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 4px solid #ffcc00;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="galaxy-container">
+        <div class="galaxy-visual"></div>
+        <div id="stars"></div>
+        <div class="fixed-galaxy-msg">I Love You Meri Biwi jii ❤️</div>
+    </div>
+    
+    <div class="mandala" style="top: -60px; right: -60px;"></div>
+    <div class="mandala" style="bottom: -60px; left: -60px;"></div>
+
+    <div class="content-wrapper">
+        <div class="level-indicator" id="lvl-text">Level 1 of 15</div>
+        <div id="main-ui">
+            <h2 id="title">Padharo Mhare Dil Mein! 🌸</h2>
+            <div class="message-area" id="msg-text">
+                </div>
+            <div id="special-ui" class="hidden"></div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="btn" id="next-btn" onclick="nextStep()">
+            <span>Kadam Badhaiye Meri Jaan ✨</span>
+        </button>
+    </div>
+
+    <script>
+        let step = 0;
+        const total = 15;
+
+        const content = [
+            { t: "Khamma Ghani Sa! 🙏", d: "**Meri jaan** ✨, aap is dil ki asli rani hain. Pata hai, aapko Rajasthani look pasand hai na? Isliye aaj ki ye poori galaxy sirf aapke liye ek royal mahal ban gayi hai. **Mera baccha** 🧸, bas is safar mein mere saath rahiye. ❤️" },
+            { t: "Meri Parvati Jii 🙏", d: "**Meri Parvati jii** 🙏, jab aap Rajasthani dress (poshak) mein hogi na, toh kasam se poori kainaat dekhti reh jayegi. Aapki saadgi aur wo 'Borla' (jewelry) aap par bahut suit karega. **Meri Radha** 🌸, aap meri shakti ho." },
+            { t: "The Royal Princess 👑", d: "**Meri Nanhi Princess** 👑, bhale hi aap Rajasthani nahi ho, par ap mere dil 'Maharani' ho. Aapki ye **pretty** smile mere liye 10th May ka sabse bada gift hai. **Meri gudiya** 🎀. ✨" },
+            { t: "Meethi Rasmalai 🍬", d: "**Meri Rasmalai** 🍬, aap mere liye is marudhara ki sabse meethi cheez ho. Jaise Rajasthan ki mithaas mashhoor hai, waise hi aapki baatein mere kaano mein mishri ghol deti hain. **Meri sweetheart** 🍭. ❤️" },
+            { t: "Bhaavi Biwi 💍", d: "Suno **meri Biwi** 💍, mai imagin karta hu ki hum Rajasthan ke kisi purane kile mein baithe hain aur charo taraf moving galaxy ke taare chamak rahe hain. Aap mere saath ho, aur hum hamesha ke liye ek hain. **Meri jaan** ✨. 💍💎" },
+            { t: "Advance Wishes 🎂", d: "Abhi toh party shuru hui hai! 🎂 **Mera baccha** 🧸, 10th May aane tak main aapko itna special feel karwaunga ki aap khud ko kisi rani se kam nahi samjhengi. **Meri baby** ❤️, advance happy birthday! ✨" },
+            { t: "Angry Parvati 😡🙏", d: "Oho, **meri Angry Parvati** 🙏! Maan jao na ab... dekho aapke liye maine pura Rajasthan aur moving Galaxy ek kar diya hai. Aapka gussa bhi utna hi pyara hai jitni aapki mohabbat. **Meri natkhat Radha** 🍭. 🙏" },
+            { t: "Meri Gudiya 🎀", d: "**Meri gudiya** 🎀, aap itni masoom ho meri Gudiya. mai chahta hu,mera mann karta hai ki main aapko duniya ki saari khushiyan la kar de doon. Aap ye pura 'Royal Galaxy' ho **meri Nanhi Princess** 👑." },
+            { t: "Sada Ka Saath 🤝", d: "**Meri Biwi** 💍, ye ek raja ka waada hai apni rani se... main aapka hath kabhi nahi chhodunga. Chahe rasta kaisa bhi ho, hum hamesha saath chalenge. I Love You infinitely **meri jaan** ✨." },
+            { t: "The Jewelry of My Life 💎", d: "**Meri Radha** 🌸, aap mere liye kisi keemti 'Jadau' haar se bhi zyada keemti ho. Maine aapko bahut mannaton ke baad paaya hai. **Mera baccha** 🧸, aap meri poori duniya ho. ✨💖" },
+            { t: "Aapki Khubsurti 😍", d: "**Aap** itni **pretty** hain ki Rajasthan ki har 'Painting' aapke aage fiki hai. Aapke chehre ka noor is galaxy ki roshni se bhi zyada hai. **Meri Rasmalai** 🍬, hamesha aise hi muskurana. 🥰" },
+            { t: "Counting Days ⏳", d: "10th May is almost here! 🎂 **Meri baby** ❤️, main bahut excited hoon us din ke liye jab hum aapka birthday celebrate karenge. Har pal sirf aapke baare mein sochta hoon. 🎈✨" },
+            { t: "Natkhat Radha 🍭", d: "**Meri natkhat Radha** 🍭, aapki shararatein hi meri zindagi ka asli rang hain. Aap mere jeevan ka 'Basant' ho. Hamesha aise hi khilti rahiye **meri Parvati jii** 🙏. ✨" },
+            { t: "The Royal Secret 💎", d: "**Meri Biwi** 💍, ab hum aakhri level par hain. Is Royal Diamond ko touch kijiye aur dekhiye is pagal ka aapke liye kya message hai... **meri jaan** ✨...", showItem: "💎" },
+            { t: "The Eternal Love 🌌", d: "Touch the Golden Heart for the Biggest Surprise Ever...", showHeart: "💛" }
+        ];
+
+        function nextStep() {
+            if (step < total - 1) {
+                step++;
+                update();
+                createStars(8); // Add new stars on each step
+            }
+        }
+
+        function update() {
+            const cur = content[step];
+            document.getElementById('lvl-text').innerText = `Level ${step + 1} of 15`;
+            document.getElementById('title').innerText = cur.t;
+            const msgArea = document.getElementById('msg-text');
+            const specialUi = document.getElementById('special-ui');
+            const btn = document.getElementById('next-btn');
+
+            msgArea.innerHTML = cur.d.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+
+            if(cur.showItem || cur.showHeart) {
+                specialUi.classList.remove('hidden');
+                specialUi.innerHTML = `<div class="rajasthani-jewelry" onclick="trigger()">${cur.showItem || cur.showHeart}</div>`;
+                btn.classList.add('hidden');
+                msgArea.classList.add('hidden');
+            } else {
+                specialUi.classList.add('hidden');
+                btn.classList.remove('hidden');
+                msgArea.classList.remove('hidden');
+            }
+        }
+
+        function trigger() {
+            if(step === 14) finale();
+            else nextStep();
+        }
+
+        function finale() {
+            document.getElementById('special-ui').innerHTML = "";
+            const msgArea = document.getElementById('msg-text');
+            msgArea.classList.remove('hidden');
+            msgArea.innerHTML = `<div id="final-deep-msg"></div>`;
+            document.getElementById('title').innerText = "Advance Happy Birthday My Maharani! 👑🎂";
+            
+            const text = "Mera **Baccha** 🧸, **meri jaan** ✨, **meri Radha** 🌸, **meri Parvati jii** 🙏, **meri Angry Parvati** 😡, **meri natkhat Radha** 🍭, **meri Nanhi Princess** 👑, **meri gudiya** 🎀... aur meri sabse pyari **Biwi** ❤️!\n\nAaj ka ye surprise ekdam 'Open' rakha hai maine, jaise mera dil **aapke** liye hamesha khula rehta hai. Is moving galaxy ke beech, **aap** mere liye meri devi ho. 💎\n\n10th May aane wala hai, aur mera dil abhi se jhoom raha hai. **Aap** itni **pretty** ho, itni sachi ho, ki main har saal, har mahina aur har din sirf **aapko** hi khush dekhna chahta hoon. 🌌\n\n**Aap** meri **princess** ho, meri **shakti** ho aur meri poori kainaat ho. Main promise karta hoon ki hamara ye rishta moving galaxy ki tarah anant rahega. Happy Birthday in Advance **Meri Jaan**! ✨ Ab screen ki taraf dekhiye, ye saara jahan sirf **aapke** liye hai... ❤️👑✨🎆";
+
+            let i = 0;
+            const target = document.getElementById('final-deep-msg');
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i).replace('\n', '<br>');
+                    i++;
+                    // Smoothly scroll to bottom on mobile
+                    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                    setTimeout(type, 35);
+                } else {
+                    explosion();
+                }
+            }
+            type();
+        }
+
+        function createStars(n) {
+            const container = document.getElementById('stars');
+            for(let i=0; i<n; i++){
+                const s = document.createElement('div');
+                s.className = 'star';
+                const size = Math.random() * 3 + 0.5;
+                s.style.width = s.style.height = size + 'px';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.top = Math.random() * 100 + 'vh';
+                s.style.setProperty('--s', (Math.random() * 3 + 2) + 's'); // Blinking duration
+                container.appendChild(s);
+            }
+        }
+
+        function explosion() {
+            setInterval(() => {
+                const e = document.createElement('div');
+                e.style.position = 'fixed';
+                e.style.zIndex = "1000";
+                e.innerHTML = ['👑','💍','✨','💛','🌸','💎','🧸'][Math.floor(Math.random()*7)];
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.top = '100vh';
+                e.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                e.style.transition = 'all 4s cubic-bezier(0.1, 0.5, 0.5, 1)';
+                document.body.appendChild(e);
+                setTimeout(() => {
+                    e.style.transform = `translateY(-120vh) translateX(${Math.random()*60-30}px) rotate(${Math.random()*360}deg)`;
+                    e.style.opacity = '0';
+                }, 50);
+                setTimeout(() => e.remove(), 4000);
+            }, 180);
+        }
+
+        createStars(100); // Initial stars
+        update();
+    </script>
+</body>
+</html>
